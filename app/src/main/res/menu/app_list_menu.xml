@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_search"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="بحث"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="ifRoom|collapseActionView" />
+
+    <item
+        android:id="@+id/action_filter_high"
+        android:title="خطر عالي" />
+
+    <item
+        android:id="@+id/action_filter_medium"
+        android:title="خطر متوسط" />
+
+    <item
+        android:id="@+id/action_filter_safe"
+        android:title="آمن" />
+
+    <item
+        android:id="@+id/action_reset_filter"
+        android:title="إعادة تعيين" />
+</menu>

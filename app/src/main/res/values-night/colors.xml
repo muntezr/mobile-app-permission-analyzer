@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║           Permission Analyzer - Dark Mode Colors             ║
+    ║               Material Design 3 Colors                       ║
+    ╚══════════════════════════════════════════════════════════════╝
+    -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PRIMARY COLORS - Deep Indigo (Dark)
+         ═══════════════════════════════════════════════════════════ -->
+    <color name="md_primary">#60A5FA</color>
+    <color name="md_primary_dark">#3B82F6</color>
+    <color name="md_on_primary">#1E3A5F</color>
+    <color name="md_primary_container">#1E40AF</color>
+    <color name="md_on_primary_container">#DBEAFE</color>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SECONDARY COLORS - Teal (Dark)
+         ═══════════════════════════════════════════════════════════ -->
+    <color name="md_secondary">#22D3EE</color>
+    <color name="md_on_secondary">#164E63</color>
+    <color name="md_secondary_container">#0E7490</color>
+    <color name="md_on_secondary_container">#CFFAFE</color>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TERTIARY COLORS - Violet (Dark)
+         ═══════════════════════════════════════════════════════════ -->
+    <color name="md_tertiary">#A78BFA</color>
+    <color name="md_on_tertiary">#4C1D95</color>
+    <color name="md_tertiary_container">#5B21B6</color>
+    <color name="md_on_tertiary_container">#EDE9FE</color>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SURFACE COLORS (Dark)
+         ═══════════════════════════════════════════════════════════ -->
+    <color name="md_surface">#1E293B</color>
+    <color name="md_surface_variant">#334155</color>
+    <color name="md_on_surface">#F1F5F9</color>
+    <color name="md_on_surface_variant">#94A3B8</color>
+    <color name="md_surface_container">#1E293B</color>
+    <color name="md_surface_container_high">#334155</color>
+    <color name="md_surface_container_low">#0F172A</color>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         BACKGROUND COLORS (Dark)
+         ═══════════════════════════════════════════════════════════ -->
+    <color name="md_background">#0F172A</color>
+    <color name="md_on_background">#F1F5F9</color>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         ERROR COLORS (Dark)
+         ═══════════════════════════════════════════════════════════ -->
+    <color name="md_error">#F87171</color>
+    <color name="md_on_error">#7F1D1D</color>
+    <color name="md_error_container">#991B1B</color>
+    <color name="md_on_error_container">#FECACA</color>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         OUTLINE COLORS (Dark)
+         ═══════════════════════════════════════════════════════════ -->
+    <color name="md_outline">#475569</color>
+    <color name="md_outline_variant">#334155</color>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         RISK LEVEL COLORS (Dark - softer)
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- Critical -->
+    <color name="risk_critical">#F87171</color>
+    <color name="risk_critical_container">#7F1D1D</color>
+    <color name="on_risk_critical">#7F1D1D</color>
+    <color name="on_risk_critical_container">#FECACA</color>
+
+    <!-- High -->
+    <color name="risk_high">#F87171</color>
+    <color name="risk_high_container">#991B1B</color>
+    <color name="on_risk_high">#7F1D1D</color>
+    <color name="on_risk_high_container">#FECACA</color>
+
+    <!-- Medium -->
+    <color name="risk_medium">#FBBF24</color>
+    <color name="risk_medium_container">#78350F</color>
+    <color name="on_risk_medium">#78350F</color>
+    <color name="on_risk_medium_container">#FEF3C7</color>
+
+    <!-- Low -->
+    <color name="risk_low">#A3E635</color>
+    <color name="risk_low_container">#365314</color>
+    <color name="on_risk_low">#365314</color>
+    <color name="on_risk_low_container">#ECFCCB</color>
+
+    <!-- Safe -->
+    <color name="risk_safe">#4ADE80</color>
+    <color name="risk_safe_container">#166534</color>
+    <color name="on_risk_safe">#166534</color>
+    <color name="on_risk_safe_container">#DCFCE7</color>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SECURITY GRADE COLORS (Dark)
+         ═══════════════════════════════════════════════════════════ -->
+    <color name="grade_a_plus">#34D399</color>
+    <color name="grade_a">#4ADE80</color>
+    <color name="grade_b">#86EFAC</color>
+    <color name="grade_c">#BEF264</color>
+    <color name="grade_d">#FCD34D</color>
+    <color name="grade_f">#F87171</color>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PERMISSION CATEGORY COLORS (Dark)
+         ═══════════════════════════════════════════════════════════ -->
+    <color name="permission_location">#F87171</color>
+    <color name="permission_camera">#FB923C</color>
+    <color name="permission_microphone">#FACC15</color>
+    <color name="permission_storage">#4ADE80</color>
+    <color name="permission_contacts">#60A5FA</color>
+    <color name="permission_phone">#A78BFA</color>
+    <color name="permission_sms">#F472B6</color>
+    <color name="permission_calendar">#2DD4BF</color>
+    <color name="permission_sensors">#818CF8</color>
+    <color name="permission_other">#94A3B8</color>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LEGACY COLORS (Dark)
+         ═══════════════════════════════════════════════════════════ -->
+    <color name="primary">#60A5FA</color>
+    <color name="primary_dark">#3B82F6</color>
+    <color name="accent">#22D3EE</color>
+    <color name="background">#0F172A</color>
+    <color name="surface">#1E293B</color>
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_hint">#64748B</color>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         UTILITY COLORS (Dark)
+         ═══════════════════════════════════════════════════════════ -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="divider">#334155</color>
+    <color name="ripple">#2660A5FA</color>
+    <color name="scrim">#80000000</color>
+
+</resources>

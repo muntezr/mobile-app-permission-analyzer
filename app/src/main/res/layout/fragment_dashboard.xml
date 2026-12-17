@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║           Permission Analyzer - Dashboard Fragment           ║
+║                  Shield UI - Modern Design                   ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:colorBackground"
+    tools:context=".ui.dashboard.DashboardFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_padding_horizontal"
+            android:paddingTop="@dimen/spacing_lg"
+            android:paddingBottom="@dimen/spacing_6xl">
+
+            <!-- ═══════════════════════════════════════════════════
+                 HEADER SECTION
+                 ═══════════════════════════════════════════════════ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="@dimen/spacing_2xl">
+
+                <!-- Welcome Text -->
+
+                <TextView
+                    style="@style/ShieldText.Headline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_xs"
+                    android:text="🛡️ مرحباً بك!" />
+
+                <TextView
+                    style="@style/ShieldText.Body.Medium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="افحص تطبيقاتك واكتشف المخاطر المحتملة"
+                    android:textColor="?colorOnSurfaceVariant" />
+
+            </LinearLayout>
+
+            <!-- ═══════════════════════════════════════════════════
+                 SCAN BUTTON - Primary Action
+                 ═══════════════════════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/scanCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_2xl"
+                app:cardBackgroundColor="?colorPrimaryContainer"
+                app:cardCornerRadius="@dimen/card_radius_large"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_xl"
+                    android:gravity="center"
+                    android:background="@drawable/bg_scan_gradient">
+
+                    <!-- Scan Icon with Animation Target -->
+                    <FrameLayout
+                        android:id="@+id/scanIconContainer"
+                        android:layout_width="@dimen/icon_hero"
+                        android:layout_height="@dimen/icon_hero"
+                        android:layout_marginBottom="@dimen/spacing_lg">
+
+                        <!-- Background Circle -->
+                        <View
+                            android:id="@+id/scanPulse"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_circle_primary"
+                            android:alpha="0.3"/>
+
+                        <!-- Shield Icon -->
+                        <ImageView
+                            android:id="@+id/scanIcon"
+                            android:layout_width="@dimen/icon_xl"
+                            android:layout_height="@dimen/icon_xl"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_shield_search"
+                            app:tint="?colorPrimary"/>
+
+                    </FrameLayout>
+
+                    <!-- Scan Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/startScanBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ابدأ الفحص"
+                        android:textSize="@dimen/text_body_large"
+                        app:icon="@drawable/ic_search"
+                        app:iconGravity="textStart"
+                        app:iconPadding="@dimen/spacing_sm"
+                        style="@style/ShieldButtonStyle.Scan"/>
+
+                    <!-- Status Text -->
+                    <TextView
+                        android:id="@+id/scanStatusText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_md"
+                        android:text="آخر فحص: لم يتم بعد"
+                        style="@style/ShieldText.Caption"
+                        android:textColor="@android:color/white"/>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Analyze APK Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/analyzeApkBtn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_2xl"
+                android:text="تحليل ملف APK"
+                app:icon="@drawable/ic_apk"
+                app:iconGravity="textStart"
+                app:backgroundTint="?colorTertiary"
+                style="@style/ShieldButtonStyle"/>
+
+            <!-- ═══════════════════════════════════════════════════
+                 PROGRESS INDICATOR (Hidden by default)
+                 ═══════════════════════════════════════════════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/progressCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_2xl"
+                android:visibility="gone"
+                app:cardCornerRadius="@dimen/card_radius_medium"
+                app:cardElevation="@dimen/elevation_level1"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_xl"
+                    android:gravity="center">
+
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:id="@+id/progressBar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:indeterminate="false"
+                        app:indicatorSize="80dp"
+                        app:trackThickness="8dp"
+                        app:indicatorColor="?colorPrimary"
+                        app:trackColor="?colorSurfaceVariant"
+                        tools:progress="65"/>
+
+                    <TextView
+                        android:id="@+id/progressText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_lg"
+                        style="@style/ShieldText.Title.Medium"
+                        tools:text="جاري الفحص... 65%"/>
+
+                    <TextView
+                        android:id="@+id/progressSubtext"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        style="@style/ShieldText.Caption"
+                        tools:text="تحليل التطبيق 23 من 45"/>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══════════════════════════════════════════════════
+                 STATS CONTAINER (Hidden until scan completes)
+                 ═══════════════════════════════════════════════════ -->
+            <LinearLayout
+                android:id="@+id/statsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <!-- ═══════════════════════════════════════════════
+                     SECURITY SCORE CARD
+                     ═══════════════════════════════════════════════ -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/securityScoreCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_lg"
+                    app:cardBackgroundColor="@color/risk_safe_container"
+                    app:cardCornerRadius="@dimen/card_radius_large"
+                    app:cardElevation="0dp">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/spacing_xl"
+                        android:background="@drawable/bg_card_gradient_primary">
+
+                        <!-- Score Circle -->
+                        <FrameLayout
+                            android:id="@+id/scoreCircleContainer"
+                            android:layout_width="@dimen/dashboard_progress_size"
+                            android:layout_height="@dimen/dashboard_progress_size"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent">
+
+                            <com.google.android.material.progressindicator.CircularProgressIndicator
+                                android:id="@+id/scoreProgress"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:indeterminate="false"
+                                android:progress="85"
+                                app:indicatorSize="@dimen/dashboard_progress_size"
+                                app:trackThickness="12dp"
+                                app:indicatorColor="@color/risk_safe"
+                                app:trackColor="#22000000"/>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:orientation="vertical"
+                                android:gravity="center">
+
+                                <TextView
+                                    android:id="@+id/securityScore"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="@dimen/text_stats"
+                                    android:textStyle="bold"
+                                    android:fontFamily="sans-serif-medium"
+                                    tools:text="85"/>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="نقطة"
+                                    android:textColor="@android:color/white"
+                                    android:textSize="@dimen/text_caption"
+                                    android:alpha="1"/>
+
+                            </LinearLayout>
+
+                        </FrameLayout>
+
+                        <!-- Score Details -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_marginStart="@dimen/spacing_xl"
+                            app:layout_constraintStart_toEndOf="@id/scoreCircleContainer"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="درجة الأمان"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/text_label"
+                                android:alpha="1"/>
+
+                            <TextView
+                                android:id="@+id/securityGradeText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/text_grade"
+                                android:textStyle="bold"
+                                android:fontFamily="sans-serif-medium"
+                                tools:text="A"/>
+
+                            <TextView
+                                android:id="@+id/securityStatusText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/spacing_xs"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/text_body_medium"
+                                tools:text="جهازك آمن ✓"/>
+
+                        </LinearLayout>
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ═══════════════════════════════════════════════
+                     STATS GRID - 2x2 Cards
+                     ═══════════════════════════════════════════════ -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="نظرة عامة"
+                    style="@style/ShieldText.Title.Medium"
+                    android:layout_marginBottom="@dimen/spacing_md"
+                    android:layout_marginTop="@dimen/spacing_sm"/>
+
+                <androidx.gridlayout.widget.GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:columnCount="2"
+                    app:rowCount="2"
+                    app:useDefaultMargins="false">
+
+                    <!-- Total Apps Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/totalAppsCard"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/spacing_xs"
+                        app:layout_columnWeight="1"
+                        app:layout_rowWeight="1"
+                        style="@style/ShieldCardStyle.Outlined">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/spacing_lg"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_md"
+                                android:layout_height="@dimen/icon_md"
+                                android:src="@drawable/ic_apps"
+                                app:tint="?colorPrimary"
+                                android:layout_marginBottom="@dimen/spacing_sm"/>
+
+                            <TextView
+                                android:id="@+id/totalApps"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                style="@style/ShieldText.Stats"
+                                tools:text="45"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="إجمالي التطبيقات"
+                                style="@style/ShieldText.Label"/>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- High Risk Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/highRiskCard"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/spacing_xs"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:layout_columnWeight="1"
+                        app:layout_rowWeight="1"
+                        app:cardBackgroundColor="@color/risk_critical_container"
+                        app:cardCornerRadius="@dimen/card_radius_medium"
+                        app:cardElevation="0dp"
+                        android:foreground="?selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/spacing_lg"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_md"
+                                android:layout_height="@dimen/icon_md"
+                                android:src="@drawable/ic_warning"
+                                app:tint="@color/risk_critical"
+                                android:layout_marginBottom="@dimen/spacing_sm"/>
+
+                            <TextView
+                                android:id="@+id/highRisk"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/risk_critical_on_container"
+                                android:textSize="@dimen/text_stats"
+                                android:textStyle="bold"
+                                tools:text="12"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="خطر عالي"
+                                android:textColor="@color/risk_critical_on_container"
+                                android:textSize="@dimen/text_label"/>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Medium Risk Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/mediumRiskCard"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/spacing_xs"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:layout_columnWeight="1"
+                        app:layout_rowWeight="1"
+                        app:cardBackgroundColor="@color/risk_medium_container"
+                        app:cardCornerRadius="@dimen/card_radius_medium"
+                        app:cardElevation="0dp"
+                        android:foreground="?selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/spacing_lg"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_md"
+                                android:layout_height="@dimen/icon_md"
+                                android:src="@drawable/ic_info"
+                                app:tint="@color/risk_medium"
+                                android:layout_marginBottom="@dimen/spacing_sm"/>
+
+                            <TextView
+                                android:id="@+id/mediumRisk"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/risk_medium_on_container"
+                                android:textSize="@dimen/text_stats"
+                                android:textStyle="bold"
+                                tools:text="18"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="خطر متوسط"
+                                android:textColor="@color/risk_medium_on_container"
+                                android:textSize="@dimen/text_label"/>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Safe Apps Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/safeCard"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/spacing_xs"
+                        android:clickable="true"
+                        android:focusable="true"
+                        app:layout_columnWeight="1"
+                        app:layout_rowWeight="1"
+                        app:cardBackgroundColor="@color/risk_safe_container"
+                        app:cardCornerRadius="@dimen/card_radius_medium"
+                        app:cardElevation="0dp"
+                        android:foreground="?selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/spacing_lg"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:layout_width="@dimen/icon_md"
+                                android:layout_height="@dimen/icon_md"
+                                android:src="@drawable/ic_check_circle"
+                                app:tint="@color/risk_safe"
+                                android:layout_marginBottom="@dimen/spacing_sm"/>
+
+                            <TextView
+                                android:id="@+id/safeApps"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/risk_safe_on_container"
+                                android:textSize="@dimen/text_stats"
+                                android:textStyle="bold"
+                                tools:text="15"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="تطبيقات آمنة"
+                                android:textColor="@color/risk_safe_on_container"
+                                android:textSize="@dimen/text_label"/>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </androidx.gridlayout.widget.GridLayout>
+
+                <!-- ═══════════════════════════════════════════════
+                     ACTION BUTTONS
+                     ═══════════════════════════════════════════════ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="@dimen/spacing_xl">
+
+                    <!-- View All Apps Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/viewAllAppsBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="عرض جميع التطبيقات"
+                        app:icon="@drawable/ic_list"
+                        app:iconGravity="textStart"
+                        style="@style/ShieldButtonStyle.Tonal"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

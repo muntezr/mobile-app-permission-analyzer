@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║           Permission Analyzer - Shield UI Dimensions         ║
+    ║                  8dp Grid Spacing System                     ║
+    ╚══════════════════════════════════════════════════════════════╝
+    -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         SPACING SYSTEM - Based on 4dp/8dp Grid
+         نظام مسافات متسق يعتمد على مضاعفات 4dp و 8dp
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- Base Unit: 4dp -->
+    <dimen name="spacing_unit">4dp</dimen>
+
+    <!-- Spacing Scale -->
+    <dimen name="spacing_xxs">2dp</dimen>    <!-- 0.5x -->
+    <dimen name="spacing_xs">4dp</dimen>     <!-- 1x   - Minimal spacing -->
+    <dimen name="spacing_sm">8dp</dimen>     <!-- 2x   - Tight spacing -->
+    <dimen name="spacing_md">12dp</dimen>    <!-- 3x   - Default spacing -->
+    <dimen name="spacing_lg">16dp</dimen>    <!-- 4x   - Comfortable spacing -->
+    <dimen name="spacing_xl">20dp</dimen>    <!-- 5x   - Section spacing -->
+    <dimen name="spacing_2xl">24dp</dimen>   <!-- 6x   - Large spacing -->
+    <dimen name="spacing_3xl">32dp</dimen>   <!-- 8x   - Extra large -->
+    <dimen name="spacing_4xl">40dp</dimen>   <!-- 10x  - Page padding -->
+    <dimen name="spacing_5xl">48dp</dimen>   <!-- 12x  - Section breaks -->
+    <dimen name="spacing_6xl">64dp</dimen>   <!-- 16x  - Major sections -->
+
+    <!-- Screen Padding -->
+    <dimen name="screen_padding_horizontal">20dp</dimen>
+    <dimen name="screen_padding_vertical">16dp</dimen>
+    <dimen name="screen_padding">20dp</dimen>
+
+    <!-- Content Margins -->
+    <dimen name="content_margin_small">8dp</dimen>
+    <dimen name="content_margin_medium">16dp</dimen>
+    <dimen name="content_margin_large">24dp</dimen>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         CORNER RADIUS
+         ═══════════════════════════════════════════════════════════ -->
+
+    <dimen name="radius_none">0dp</dimen>
+    <dimen name="radius_xs">4dp</dimen>      <!-- Small chips, badges -->
+    <dimen name="radius_sm">8dp</dimen>      <!-- Buttons, small cards -->
+    <dimen name="radius_md">12dp</dimen>     <!-- Standard cards -->
+    <dimen name="radius_lg">16dp</dimen>     <!-- Large cards -->
+    <dimen name="radius_xl">20dp</dimen>     <!-- Featured cards -->
+    <dimen name="radius_2xl">24dp</dimen>    <!-- Bottom sheets -->
+    <dimen name="radius_3xl">28dp</dimen>    <!-- Dialogs -->
+    <dimen name="radius_full">1000dp</dimen> <!-- Circular/Pill -->
+
+    <!-- Card Radius -->
+    <dimen name="card_radius_small">8dp</dimen>
+    <dimen name="card_radius_medium">16dp</dimen>
+    <dimen name="card_radius_large">20dp</dimen>
+    <dimen name="card_radius_full">1000dp</dimen>
+
+    <!-- Button Radius -->
+    <dimen name="button_corner_radius">12dp</dimen>
+
+    <!-- Chip Radius -->
+    <dimen name="chip_corner_radius">8dp</dimen>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         ELEVATION LEVELS - Material 3
+         ═══════════════════════════════════════════════════════════ -->
+
+    <dimen name="elevation_level0">0dp</dimen>
+    <dimen name="elevation_level1">1dp</dimen>   <!-- Cards -->
+    <dimen name="elevation_level2">3dp</dimen>   <!-- App bar, Bottom nav -->
+    <dimen name="elevation_level3">6dp</dimen>   <!-- FAB, Snackbar -->
+    <dimen name="elevation_level4">8dp</dimen>   <!-- Navigation drawer -->
+    <dimen name="elevation_level5">12dp</dimen>  <!-- Dialog -->
+
+    <!-- Legacy -->
+    <dimen name="card_elevation">1dp</dimen>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         TYPOGRAPHY - Text Sizes
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- Display -->
+    <dimen name="text_display_large">57sp</dimen>
+    <dimen name="text_display_medium">45sp</dimen>
+    <dimen name="text_display_small">36sp</dimen>
+
+    <!-- Headlines -->
+    <dimen name="text_headline_large">32sp</dimen>
+    <dimen name="text_headline_medium">28sp</dimen>
+    <dimen name="text_headline_small">24sp</dimen>
+    <dimen name="text_headline">28sp</dimen>
+
+    <!-- Titles -->
+    <dimen name="text_title_large">22sp</dimen>
+    <dimen name="text_title_medium">16sp</dimen>
+    <dimen name="text_title_small">14sp</dimen>
+    <dimen name="text_title">20sp</dimen>
+
+    <!-- Body -->
+    <dimen name="text_body_large">16sp</dimen>
+    <dimen name="text_body_medium">14sp</dimen>
+    <dimen name="text_body_small">12sp</dimen>
+
+    <!-- Label -->
+    <dimen name="text_label_large">14sp</dimen>
+    <dimen name="text_label_medium">12sp</dimen>
+    <dimen name="text_label_small">11sp</dimen>
+    <dimen name="text_label">12sp</dimen>
+
+    <!-- Caption -->
+    <dimen name="text_caption">11sp</dimen>
+
+    <!-- Special -->
+    <dimen name="text_score">56sp</dimen>      <!-- Security score -->
+    <dimen name="text_grade">48sp</dimen>      <!-- A+, B, C grades -->
+    <dimen name="text_stats">32sp</dimen>      <!-- Dashboard stats -->
+    <dimen name="text_percentage">24sp</dimen> <!-- Percentages -->
+
+    <!-- Legacy Support -->
+    <dimen name="text_tiny">11sp</dimen>
+    <dimen name="text_small">12sp</dimen>
+    <dimen name="text_normal">14sp</dimen>
+    <dimen name="text_medium">16sp</dimen>
+    <dimen name="text_large">20sp</dimen>
+    <dimen name="text_xlarge">24sp</dimen>
+    <dimen name="text_xxlarge">32sp</dimen>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         ICON SIZES
+         ═══════════════════════════════════════════════════════════ -->
+
+    <dimen name="icon_xxs">16dp</dimen>      <!-- Inline icons -->
+    <dimen name="icon_xs">20dp</dimen>       <!-- Small indicators -->
+    <dimen name="icon_sm">24dp</dimen>       <!-- Standard icons -->
+    <dimen name="icon_md">32dp</dimen>       <!-- Medium icons -->
+    <dimen name="icon_lg">40dp</dimen>       <!-- Large icons -->
+    <dimen name="icon_xl">48dp</dimen>       <!-- App icons -->
+    <dimen name="icon_2xl">56dp</dimen>      <!-- Featured icons -->
+    <dimen name="icon_3xl">64dp</dimen>      <!-- Hero icons -->
+    <dimen name="icon_hero">80dp</dimen>     <!-- Empty state icons -->
+    <dimen name="icon_display">96dp</dimen>  <!-- Display icons -->
+
+    <!-- Legacy Support -->
+    <dimen name="icon_tiny">24dp</dimen>
+    <dimen name="icon_small">48dp</dimen>
+    <dimen name="icon_medium">64dp</dimen>
+    <dimen name="icon_large">100dp</dimen>
+
+    <!-- App Icon in List -->
+    <dimen name="app_icon_size">48dp</dimen>
+    <dimen name="app_icon_size_small">40dp</dimen>
+    <dimen name="app_icon_size_large">56dp</dimen>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         COMPONENT SPECIFIC DIMENSIONS
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- Risk Badge -->
+    <dimen name="risk_badge_width">8dp</dimen>
+    <dimen name="risk_badge_radius">4dp</dimen>
+    <dimen name="risk_indicator_size">12dp</dimen>
+    <dimen name="risk_dot_size">8dp</dimen>
+
+    <!-- Progress Bar -->
+    <dimen name="progress_height">8dp</dimen>
+    <dimen name="progress_height_thick">12dp</dimen>
+    <dimen name="progress_height_thin">4dp</dimen>
+
+    <!-- Bottom Navigation -->
+    <dimen name="bottom_nav_height">80dp</dimen>
+    <dimen name="bottom_nav_icon_size">24dp</dimen>
+
+    <!-- App Bar -->
+    <dimen name="app_bar_height">56dp</dimen>
+    <dimen name="app_bar_expanded_height">200dp</dimen>
+
+    <!-- FAB -->
+    <dimen name="fab_size">56dp</dimen>
+    <dimen name="fab_size_small">40dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+
+    <!-- Divider -->
+    <dimen name="divider_height">1dp</dimen>
+    <dimen name="divider_height_thick">2dp</dimen>
+
+    <!-- Search Bar -->
+    <dimen name="search_bar_height">56dp</dimen>
+
+    <!-- Touch Target -->
+    <dimen name="touch_target_min">48dp</dimen>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         DASHBOARD SPECIFIC
+         ═══════════════════════════════════════════════════════════ -->
+
+    <dimen name="dashboard_score_card_height">180dp</dimen>
+    <dimen name="dashboard_stat_card_height">100dp</dimen>
+    <dimen name="dashboard_progress_size">120dp</dimen>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         APP DETAILS SPECIFIC
+         ═══════════════════════════════════════════════════════════ -->
+
+    <dimen name="app_details_header_height">240dp</dimen>
+    <dimen name="app_details_icon_size">72dp</dimen>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         ANIMATION DURATIONS (for reference in code)
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- These are typically used in code, but defined here for reference -->
+    <integer name="anim_duration_short">150</integer>
+    <integer name="anim_duration_medium">300</integer>
+    <integer name="anim_duration_long">500</integer>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         LEGACY DIMENSIONS (للتوافق)
+         ═══════════════════════════════════════════════════════════ -->
+
+    <dimen name="spacing_tiny">4dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
+    <dimen name="spacing_normal">16dp</dimen>
+    <dimen name="spacing_large">20dp</dimen>
+    <dimen name="spacing_xlarge">24dp</dimen>
+    <dimen name="card_corner_radius">12dp</dimen>
+
+</resources>

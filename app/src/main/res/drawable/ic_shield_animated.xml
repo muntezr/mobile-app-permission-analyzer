@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="96dp"
+            android:height="96dp"
+            android:viewportWidth="24"
+            android:viewportHeight="24">
+
+            <!-- Shield base -->
+            <group
+                android:name="shield_group"
+                android:pivotX="12"
+                android:pivotY="12">
+                <path
+                    android:name="shield"
+                    android:fillColor="@color/md_primary"
+                    android:pathData="M12,1L3,5v6c0,5.55 3.84,10.74 9,12 5.16,-1.26 9,-6.45 9,-12V5l-9,-4z"/>
+            </group>
+
+            <!-- Checkmark inside -->
+            <group
+                android:name="check_group"
+                android:pivotX="12"
+                android:pivotY="12">
+                <path
+                    android:name="checkmark"
+                    android:fillColor="#FFFFFF"
+                    android:pathData="M10,17l-4,-4 1.41,-1.41L10,14.17l6.59,-6.59L18,9l-8,8z"/>
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <!-- Shield pulse animation -->
+    <target android:name="shield_group">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="1000"
+                    android:propertyName="scaleX"
+                    android:valueFrom="1"
+                    android:valueTo="1.05"
+                    android:valueType="floatType"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:interpolator/decelerate_cubic"/>
+                <objectAnimator
+                    android:duration="1000"
+                    android:propertyName="scaleY"
+                    android:valueFrom="1"
+                    android:valueTo="1.05"
+                    android:valueType="floatType"
+                    android:repeatCount="infinite"
+                    android:repeatMode="reverse"
+                    android:interpolator="@android:interpolator/decelerate_cubic"/>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Checkmark fade animation -->
+    <target android:name="checkmark">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="600"
+                android:propertyName="fillAlpha"
+                android:valueFrom="0.7"
+                android:valueTo="1"
+                android:valueType="floatType"
+                android:repeatCount="infinite"
+                android:repeatMode="reverse"
+                android:interpolator="@android:interpolator/overshoot"/>
+        </aapt:attr>
+    </target>
+
+</animated-vector>

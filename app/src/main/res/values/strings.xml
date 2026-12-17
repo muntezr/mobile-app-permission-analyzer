@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name">محلل الصلاحيات</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">محلل الصلاحيات</string>
+    <string name="start_scan">🔍 ابدأ الفحص</string>
+    <string name="view_all_apps">عرض جميع التطبيقات</string>
+    <string name="security_score_label">درجة الأمان</string>
+    <string name="total_apps_label">إجمالي التطبيقات</string>
+    <string name="high_risk_label">خطر عالي</string>
+    <string name="medium_risk_label">خطر متوسط</string>
+    <string name="safe_label">آمن</string>
+
+    <!-- App List -->
+    <string name="apps_count_format">عدد التطبيقات: %d</string>
+    <string name="no_apps_found">لا توجد تطبيقات</string>
+    <string name="dangerous_permissions_format">%d صلاحية خطرة</string>
+    <string name="total_permissions_format">%d صلاحية</string>
+
+    <!-- App Details -->
+    <string name="version_format">الإصدار: %s</string>
+    <string name="install_date_format">تاريخ التثبيت: %s</string>
+    <string name="open_settings">⚙️ فتح الإعدادات</string>
+    <string name="uninstall">🗑️ إلغاء التثبيت</string>
+    <string name="permissions_list_title">قائمة الصلاحيات</string>
+    <string name="total_permissions">إجمالي الصلاحيات</string>
+    <string name="dangerous_perms">خطرة</string>
+    <string name="medium_perms">متوسطة</string>
+    <string name="normal_perms">عادية</string>
+
+    <!-- Risk Categories -->
+    <string name="high_risk_permissions">🔴 صلاحيات عالية الخطورة:</string>
+    <string name="medium_risk_permissions">🟠 صلاحيات متوسطة الخطورة:</string>
+    <string name="normal_permissions">🟢 صلاحيات عادية:</string>
+
+    <!-- Messages -->
+    <string name="scanning_apps">جاري فحص التطبيقات…</string>
+    <string name="scan_complete">تم الفحص بنجاح</string>
+    <string name="error_loading_apps">حدث خطأ أثناء فحص التطبيقات</string>
+    <string name="error_loading_details">خطأ في تحميل التفاصيل</string>
+    <string name="cannot_open_settings">لا يمكن فتح الإعدادات</string>
+    <string name="cannot_uninstall">لا يمكن إلغاء التثبيت</string>
+
+    <!-- Menu -->
+    <string name="menu_search">بحث</string>
+    <string name="menu_filter">فلتر</string>
+    <string name="menu_filter_high">خطر عالي</string>
+    <string name="menu_filter_medium">خطر متوسط</string>
+    <string name="menu_filter_safe">آمن</string>
+    <string name="menu_reset_filter">إعادة تعيين</string>
+</resources>
+

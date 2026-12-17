@@ -1,0 +1,36 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+
+
+
+.idea/
+# IDE & Logs
+*.iws
+*.ipr
+*.log
+Thumbs.db
+
+# Gradle & Build outputs
+app/build/
+.kotlin/
+# Signing keys (NEVER commit these)
+*.jks
+*.keystore
+
+# Compiled packages
+*.apk
+*.aab

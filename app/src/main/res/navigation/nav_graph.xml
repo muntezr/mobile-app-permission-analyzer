@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <!-- Dashboard Fragment -->
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.permissionanalyzer.ui.dashboard.DashboardFragment"
+        android:label="محلل الصلاحيات"
+        tools:layout="@layout/fragment_dashboard">
+
+        <action
+            android:id="@+id/action_dashboard_to_appList"
+            app:destination="@id/appListFragment"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right" />
+
+        <action
+            android:id="@+id/action_dashboard_to_apkAnalysis"
+            app:destination="@id/apkAnalysisFragment"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right" />
+    </fragment>
+
+    <!-- App List Fragment -->
+    <fragment
+        android:id="@+id/appListFragment"
+        android:name="com.example.permissionanalyzer.ui.apps.AppListFragment"
+        android:label="قائمة التطبيقات"
+        tools:layout="@layout/fragment_app_list">
+
+        <action
+            android:id="@+id/action_appList_to_details"
+            app:destination="@id/appDetailsFragment"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right" />
+    </fragment>
+
+    <!-- App Details Fragment -->
+    <fragment
+        android:id="@+id/appDetailsFragment"
+        android:name="com.example.permissionanalyzer.ui.apps.AppDetailsFragment"
+        android:label="تفاصيل التطبيق"
+        tools:layout="@layout/fragment_app_details">
+
+        <argument
+            android:name="packageName"
+            app:argType="string" />
+    </fragment>
+
+    <!-- APK Analysis Fragment -->
+    <fragment
+        android:id="@+id/apkAnalysisFragment"
+        android:name="com.example.permissionanalyzer.ui.apk.ApkAnalysisFragment"
+        android:label="تحليل APK"
+        tools:layout="@layout/fragment_apk_analysis" />
+
+</navigation>

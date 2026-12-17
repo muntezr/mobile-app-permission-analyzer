@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Shield shape -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,24L30,34v15c0,13.55 10.24,26.23 24,30 13.76,-3.77 24,-16.45 24,-30V34L54,24z"/>
+    <!-- Check mark inside shield -->
+    <path
+        android:fillColor="@color/md_primary"
+        android:pathData="M49,61l-8,-8 2.83,-2.83L49,55.34l13.17,-13.17L65,45L49,61z"/>
+</vector>
